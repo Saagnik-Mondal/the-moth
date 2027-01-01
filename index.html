@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#04050a" />
+    <title>The Moth</title>
+    <meta
+      name="description"
+      content="Draw a shape and a moth learns it. Its small neural network trains in your browser, flies your shape in the dark, and then forgets you."
+    />
+    <meta property="og:title" content="The Moth" />
+    <meta
+      property="og:description"
+      content="Draw a shape and a moth learns it, flies it in the dark, and then forgets you."
+    />
+    <meta property="og:image" content="https://saagnik-mondal.github.io/the-moth/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/page.css" />
+  </head>
+  <body>
+    <canvas id="night" aria-hidden="true"></canvas>
+    <main>
+      <h1 class="hide">The Moth</h1>
+      <div id="say" role="status" aria-live="polite"></div>
+      <div id="ask"></div>
+    </main>
+    <nav class="corner"><a href="https://github.com/Saagnik-Mondal/the-moth">How it works</a></nav>
+    <noscript
+      ><p class="plain">
+        The moth needs JavaScript to learn.
+        <a href="https://github.com/Saagnik-Mondal/the-moth">Read how it works instead</a>.
+      </p></noscript
+    >
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

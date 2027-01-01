@@ -1,0 +1,134 @@
+@import '@fontsource-variable/familjen-grotesk';
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: #04050a;
+  color: #f3ead9;
+  font:
+    500 1.1rem/1.4 'Familjen Grotesk Variable',
+    sans-serif;
+  overscroll-behavior: none;
+}
+#night {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: none;
+}
+.hide {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+main {
+  position: fixed;
+  inset: auto 0 0;
+  padding: 0 1.25rem max(5.5vh, 1.5rem);
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  text-align: center;
+  pointer-events: none;
+}
+/* set like film subtitles: one line at a time, always readable over the picture */
+#say {
+  min-height: 2.7em;
+  display: grid;
+  align-content: end;
+  max-width: 30ch;
+  font-size: clamp(1.35rem, 1rem + 1.35vw, 2.05rem);
+  line-height: 1.24;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+  text-shadow:
+    0 0 14px #04050a,
+    0 0 4px #04050a,
+    0 1px 2px #04050a;
+  transition: opacity 0.35s ease;
+}
+#say[data-off],
+#ask[data-off] {
+  opacity: 0;
+}
+#ask {
+  min-height: 48px;
+  display: grid;
+  justify-items: center;
+  transition: opacity 0.35s ease;
+}
+#ask div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1.8rem;
+}
+#ask button,
+#ask a,
+.corner a {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.2rem;
+  border: 0;
+  background: none;
+  color: #ffc98a;
+  font: inherit;
+  font-size: clamp(1.1rem, 1rem + 0.35vw, 1.3rem);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.32em;
+  cursor: pointer;
+  pointer-events: auto;
+  text-shadow:
+    0 0 10px #04050a,
+    0 0 3px #04050a;
+}
+#ask button:hover,
+#ask a:hover,
+.corner a:hover {
+  color: #fff;
+}
+:focus-visible {
+  outline: 2px solid #ffc98a;
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+.corner {
+  position: fixed;
+  top: max(0.9rem, env(safe-area-inset-top));
+  right: 1.4rem;
+  display: flex;
+  gap: 1.5rem;
+}
+.corner a {
+  font-size: 1rem;
+  color: #d8cfbf;
+}
+[data-flat] main {
+  inset: 0;
+  align-content: center;
+}
+.plain {
+  position: fixed;
+  inset: 40% 1rem auto;
+  text-align: center;
+}
+.plain a {
+  color: #ffc98a;
+}
+@media (max-width: 420px) {
+  .corner {
+    gap: 1.1rem;
+    right: 1rem;
+  }
+}
